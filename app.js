@@ -78,7 +78,7 @@ function refreshVoices() {
     SPEECH.voice = picked.voice;
     SPEECH.arabicVoices = picked.arabic;
     SPEECH.ready = picked.total > 0;
-    if (SPEECH.chapterIndex >= 0) updateSpeechUI();
+    updateSpeechUI();
 }
 
 function initVoices() {
@@ -191,8 +191,12 @@ function speakFrom(index) {
     SPEECH.token = token;
     const chunk = SPEECH.chunks[index];
     const utterance = new SpeechSynthesisUtterance(chunk.text);
-    utterance.voice = SPEECH.voice;
-    utterance.lang = SPEECH.voice.lang || 'ar-EG';
+    try {
+        utterance.voice = SPEECH.voice;
+    } catch (error) {
+        /* بعض المتصفحات ترفض كائن الصوت وتستخدم اللغة وحدها */
+    }
+    utterance.lang = (SPEECH.voice && SPEECH.voice.lang) || 'ar-EG';
     utterance.rate = 1;
     utterance.pitch = 1;
     utterance.onend = () => {
@@ -207,7 +211,12 @@ function speakFrom(index) {
             : `تعذّر تشغيل الصوت (${event.error}).`;
         updateSpeechUI();
     };
-    window.speechSynthesis.speak(utterance);
+    try {
+        window.speechSynthesis.speak(utterance);
+    } catch (error) {
+        SPEECH.active = false;
+        SPEECH.message = 'تعذّر تشغيل الصوت على هذا المتصفح.';
+    }
     updateSpeechUI();
 }
 
