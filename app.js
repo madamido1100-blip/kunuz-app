@@ -133,7 +133,7 @@ function chapterChunks(chapter) {
 function speechStatusText() {
     const total = SPEECH.chunks.length;
     if (!SPEECH.supported) return 'هذا المتصفح لا يدعم القراءة الصوتية. افتح التطبيق في Chrome أو Safari حديث.';
-    if (!SPEECH.ready) return 'جارٍ تجهيز أصوات الجهاز…';
+    if (!SPEECH.ready) return 'اضغط «استمع» لبدء القراءة الصوتية.';
     if (!SPEECH.voice) return 'لا يوجد صوت عربي مثبّت على هذا الجهاز، لذلك لا يمكن تشغيل الاستماع. ثبّت صوتًا عربيًا (Arabic) من إعدادات الجهاز أو افتح التطبيق في Chrome على أندرويد ثم أعد المحاولة.';
     if (SPEECH.active) return `يقرأ الآن المقطع ${SPEECH.index + 1} من ${total} — الصوت: ${SPEECH.voice.name} (${SPEECH.voice.lang}).`;
     if (SPEECH.paused) return `الاستماع متوقف عند المقطع ${SPEECH.index + 1} من ${total}. اضغط «متابعة الاستماع» لتكمل من نفس الموضع.`;
@@ -147,7 +147,7 @@ function updateSpeechUI() {
     if (status) status.textContent = SPEECH.message || speechStatusText();
     const play = wrap.querySelector('[data-action="listen-play"]');
     if (play) {
-        play.disabled = !(SPEECH.supported && SPEECH.voice);
+        play.disabled = !SPEECH.supported;
         play.textContent = SPEECH.active ? 'إيقاف مؤقت' : (SPEECH.paused ? 'متابعة الاستماع' : 'استمع');
     }
     const stop = wrap.querySelector('[data-action="listen-stop"]');
@@ -434,6 +434,12 @@ document.addEventListener('click', (event) => {
         if (!book || Number.isNaN(index)) return;
         if (SPEECH.active) {
             pauseSpeech();
+            return;
+        }
+        if (!SPEECH.voice) refreshVoices();
+        if (!SPEECH.voice) {
+            SPEECH.message = speechStatusText();
+            updateSpeechUI();
             return;
         }
         if (SPEECH.paused && SPEECH.bookId === book.id && SPEECH.chapterIndex === index) {
