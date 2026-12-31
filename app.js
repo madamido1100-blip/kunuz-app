@@ -151,7 +151,10 @@ function updateSpeechUI() {
         play.textContent = SPEECH.active ? 'إيقاف مؤقت' : (SPEECH.paused ? 'متابعة الاستماع' : 'استمع');
     }
     const stop = wrap.querySelector('[data-action="listen-stop"]');
-    if (stop) stop.hidden = !(SPEECH.active || SPEECH.paused);
+    if (stop) {
+        stop.hidden = !(SPEECH.active || SPEECH.paused);
+        stop.style.display = stop.hidden ? 'none' : '';
+    }
     const fill = wrap.querySelector('[data-speech-bar] span');
     if (fill) {
         const total = SPEECH.chunks.length || 1;

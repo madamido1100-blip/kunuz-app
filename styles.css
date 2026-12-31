@@ -164,6 +164,7 @@ h3 { font-size: 17px; margin: 26px 0 8px; }
 .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 .btn.ghost { background: transparent; border-color: var(--line); font-weight: 400; }
 .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.btn[hidden] { display: none !important; }
 
 .link { color: var(--teal); text-decoration: underline; }
 
