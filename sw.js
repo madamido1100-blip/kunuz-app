@@ -1,4 +1,4 @@
-const CACHE = 'kunuz-v1';
+const CACHE = 'kunuz-v2';
 const SHELL = [
     './',
     './index.html',
@@ -37,16 +37,20 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    const isImage = request.destination === 'image';
+
     event.respondWith(
         caches.match(request).then((hit) => {
             if (hit) return hit;
             return fetch(request).then((response) => {
-                if (response && response.ok && new URL(request.url).origin === self.location.origin) {
+                const sameOrigin = new URL(request.url).origin === self.location.origin;
+                const cacheable = response && (response.ok || (isImage && response.type === 'opaque')) && (sameOrigin || isImage);
+                if (cacheable) {
                     const copy = response.clone();
                     caches.open(CACHE).then((cache) => cache.put(request, copy));
                 }
                 return response;
-            }).catch(() => caches.match('./index.html'));
+            }).catch(() => (request.mode === 'navigate' ? caches.match('./index.html') : Response.error()));
         })
     );
 });

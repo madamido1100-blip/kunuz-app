@@ -176,3 +176,22 @@ h3 { font-size: 17px; margin: 26px 0 8px; }
     .cover-brand, .cover-author { font-size: 10px; }
     .read p { font-size: 17px; }
 }
+
+.listen {
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 6px 14px 12px;
+    margin: 18px 0 22px;
+}
+
+.listen h2 { margin: 12px 0 8px; }
+.listen .bar { margin: 4px 0 8px; }
+.listen .meta { margin: 0; line-height: 1.8; }
+
+.read .speaking {
+    background: #fbf3dc;
+    box-shadow: 0 0 0 8px #fbf3dc;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
